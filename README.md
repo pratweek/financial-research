@@ -41,3 +41,42 @@ This example, unmodified, will run the create a `report.md` file with the output
 ## Understanding Your Crew
 
 The financial_researcher Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+
+How It Works
+The crew operates using a sequential workflow composed of two specialized AI agents:
+
+Researcher Agent: Equipped with SerperDevTool for live web search, this agent gathers up-to-date market information, company news, and financial metrics relevant to the target topic.
+
+Analyst Agent: Takes the raw findings from the Researcher and performs in-depth analysis to produce a polished, structured Markdown report saved automatically to output/report.md.
+
+# Financial Researcher AI Crew
+
+An automated multi-agent financial research and analysis pipeline built with **CrewAI** and powered by **Google's Gemini 3.1 Flash Lite**. This project streamlines the process of gathering real-time financial data and synthesizing it into structured, actionable reports.
+
+## How It Works
+
+The crew operates using a **sequential workflow** composed of two specialized AI agents:
+
+* **Researcher Agent:** Equipped with `SerperDevTool` for live web search, this agent gathers up-to-date market information, company news, and financial metrics relevant to the target topic.
+* **Analyst Agent:** Takes the raw findings from the Researcher and performs in-depth analysis to produce a polished, structured Markdown report saved automatically to `output/report.md`.
+
+## Key Features
+
+* **Live Web Search:** Integrated with Serper for real-time financial and market data retrieval.
+* **Fast & Cost-Effective LLM:** Uses `gemini/gemini-3.1-flash-lite` via CrewAI's native `LLM` wrapper for quick, reliable reasoning.
+* **YAML-Driven Configuration:** Agent roles, goals, and task instructions are cleanly decoupled via CrewAI's `@CrewBase` decorator.
+* **Built-in Observability:** Includes verbose logging and execution tracing (`tracing=True`) for easy debugging and performance monitoring.
+* **Automated Reporting:** Outputs final deliverables directly to Markdown (`output/report.md`).
+
+## Tech Stack
+
+* **Framework:** CrewAI (`crewai`, `crewai-tools`)
+* **LLM:** Google Gemini (`gemini/gemini-3.1-flash-lite`)
+* **Search Tool:** SerperDevTool
+
+## Setup & Prerequisites
+
+Set the following environment variables before running the crew:
+
+* **GEMINI_API_KEY:** Your Google Gemini API key.
+* **SERPER_API_KEY:** Your Serper API key for web search.
